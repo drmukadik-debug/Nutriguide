@@ -1,25 +1,22 @@
 
-/* ==============================
-   NUTRIGUIDE - MAIN MODULE
-================================= */
+import {
+  searchUSDAFoods,
+  getOpenFoodFactsProduct,
+} from "./api.js";
 
-// Select HTML elements
-const searchForm = document.querySelector("#search-form");
-const searchInput = document.querySelector("#search-input");
-const statusMessage = document.querySelector("#status-message");
+async function testAPIs() {
+  try {
+    // Test USDA API
+    const usdaData = await searchUSDAFoods("banana");
+    console.log("USDA results:", usdaData);
 
-// Listen for form submission
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+    // Test Open Food Facts API
+    const offData = await getOpenFoodFactsProduct("0737628064502");
+    console.log("Open Food Facts results:", offData);
 
-  const searchTerm = searchInput.value.trim();
-
-  if (!searchTerm) {
-    statusMessage.textContent = "Please enter a food name.";
-    return;
+  } catch (error) {
+    console.error("API test failed:", error);
   }
+}
 
-  statusMessage.textContent = `You searched for: ${searchTerm}`;
-
-  console.log("Search term:", searchTerm);
-});
+testAPIs();
