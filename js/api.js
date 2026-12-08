@@ -81,7 +81,6 @@ export async function getOpenFoodFactsProduct(barcode) {
 }
 
 
-
 // Search packaged products by name using Open Food Facts
 export async function searchOpenFoodFactsProducts(searchTerm) {
   if (!searchTerm || !searchTerm.trim()) {
@@ -96,20 +95,10 @@ export async function searchOpenFoodFactsProducts(searchTerm) {
   url.searchParams.set("search_simple", "1");
   url.searchParams.set("action", "process");
   url.searchParams.set("json", "1");
-  url.searchParams.set("page", "1");
   url.searchParams.set("page_size", "12");
-
   url.searchParams.set(
     "fields",
-    [
-      "code",
-      "product_name",
-      "brands",
-      "image_url",
-      "image_front_url",
-      "nutriments",
-      "nutrition_grades",
-    ].join(",")
+    "code,product_name,brands,image_url,nutriments,nutrition_grades"
   );
 
   const response = await fetch(url);
