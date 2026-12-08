@@ -1,4 +1,3 @@
-
 export function getProductDetails(data) {
   if (data.status !== 1 || !data.product) {
     throw new Error("Product not found");

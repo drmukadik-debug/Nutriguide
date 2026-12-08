@@ -4,78 +4,269 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore foods, discover nutrition facts, and compare nutritional values with NutriGuide.">
-  <meta name="Alain" content="NutriGuide">
+
+  <!-- SEO metadata -->
+  <meta
+    name="description"
+    content="Explore foods, discover nutrition facts, calculate food portions, and compare nutritional values with NutriGuide."
+  >
+  <meta name="author" content="NutriGuide">
+
+  <!-- Open Graph metadata -->
+  <meta property="og:title" content="NutriGuide | Food & Nutrition Explorer">
+  <meta
+    property="og:description"
+    content="Discover nutritional information and make informed food choices."
+  >
+  <meta property="og:type" content="website">
+
+  <meta name="theme-color" content="#245c36">
+
   <title>NutriGuide | Food & Nutrition Explorer</title>
 
+  <!-- CSS stylesheets -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
 
+  <!-- JavaScript entry point -->
   <script type="module" src="js/main.js"></script>
 </head>
+
 <body>
+
+  <!-- ==============================
+       HEADER AND NAVIGATION
+  =============================== -->
   <header class="site-header">
     <div class="container header-content">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">🌿</span>
+
+      <a href="index.html" class="logo" aria-label="NutriGuide home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
         <span>NutriGuide</span>
       </a>
 
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
-        <a href="#favorites">Favorites</a>
-        <a href="#compare">Compare</a>
+        <a href="#favorites-section">Favorites</a>
+        <a href="#compare-section">Compare</a>
       </nav>
+
     </div>
   </header>
 
+
   <main>
+
+    <!-- ==============================
+         HERO AND SEARCH SECTION
+    =============================== -->
     <section class="hero">
       <div class="container hero-content">
-        <p class="eyebrow">FOOD • HEALTH • DISCOVERY</p>
-        <h1>Explore food.<br><span>Understand nutrition.</span></h1>
+
+        <p class="eyebrow">
+          FOOD • HEALTH • DISCOVERY
+        </p>
+
+        <h1>
+          Explore food.<br>
+          <span>Understand nutrition.</span>
+        </h1>
+
         <p class="hero-description">
-          Discover nutritional information, explore foods,
+          Discover nutritional information, explore food products,
           and make informed food choices.
         </p>
 
+        <!-- Food search form -->
         <form id="search-form" class="search-form">
+
+          <!-- Select API source -->
+          <label for="search-source" class="visually-hidden">
+            Choose a food database
+          </label>
+
+          <select
+            id="search-source"
+            name="search-source"
+            aria-label="Choose a food database"
+          >
+            <option value="usda">
+              USDA - Food Database
+            </option>
+
+            <option value="off-search">
+              Open Food Facts - Product Name
+            </option>
+
+            <option value="off-barcode">
+              Open Food Facts - Barcode
+            </option>
+          </select>
+
+          <!-- Search input -->
+          <label for="search-input" class="visually-hidden">
+            Search for a food or product
+          </label>
+
           <input
             type="search"
             id="search-input"
+            name="search-input"
             placeholder="Search for a food (e.g. banana)..."
-            aria-label="Search for a food"
             required
           >
-          <button type="submit" id="search-button">Search</button>
+
+          <!-- Search button -->
+          <button type="submit" id="search-button">
+            Search
+          </button>
+
         </form>
+
       </div>
     </section>
 
-    <section class="explorer-section container">
+
+    <!-- ==============================
+         FOOD EXPLORER SECTION
+    =============================== -->
+    <section
+      class="explorer-section container"
+      aria-labelledby="explorer-title"
+    >
+
       <div class="section-heading">
+
         <div>
           <p class="eyebrow">FOOD EXPLORER</p>
-          <h2>Discover Foods</h2>
+          <h2 id="explorer-title">Discover Foods</h2>
         </div>
-        <p id="result-count">Explore nutritional information</p>
+
+        <p id="result-count">
+          Explore nutritional information
+        </p>
+
       </div>
 
-      <div id="status-message" class="status-message">
+      <!-- Search status -->
+      <p
+        id="status-message"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      >
         Search for a food to get started.
+      </p>
+
+      <!-- Dynamic food and product results -->
+      <div
+        id="food-results"
+        class="food-grid"
+        aria-live="polite"
+      >
+        <!-- Food cards are generated by JavaScript -->
       </div>
 
-      <div id="food-results" class="food-grid">
-        <!-- Food cards will be rendered here with JavaScript -->
-      </div>
     </section>
+
+
+    <!-- ==============================
+         FAVORITES SECTION
+    =============================== -->
+    <section
+      id="favorites-section"
+      class="favorites-section"
+      aria-labelledby="favorites-title"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2 id="favorites-title">My Favorite Foods</h2>
+          </div>
+
+          <p>Your saved foods are available here.</p>
+
+        </div>
+
+        <!-- Dynamic favorites -->
+        <div
+          id="favorites-container"
+          class="food-grid"
+        >
+          <p class="empty-message">
+            You have no favorite foods yet.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         FOOD COMPARISON SECTION
+    =============================== -->
+    <section
+      id="compare-section"
+      class="compare-section"
+      aria-labelledby="compare-title"
+    >
+
+      <div class="container">
+
+        <div class="section-header">
+
+          <p class="eyebrow">NUTRITION ANALYSIS</p>
+
+          <h2 id="compare-title">
+            Compare Foods
+          </h2>
+
+          <p>
+            Compare the nutritional values of up to three foods.
+          </p>
+
+        </div>
+
+        <!-- Dynamic comparison table -->
+        <div id="compare-container">
+
+          <p class="empty-message">
+            No foods selected for comparison yet.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
+
+  <!-- ==============================
+       FOOTER
+  =============================== -->
   <footer class="site-footer">
+
     <div class="container footer-content">
-      <p>🌿 NutriGuide – Food & Nutrition Explorer</p>
-      <p>WDD 330 Web Frontend Development II</p>
+
+      <p>
+        <span aria-hidden="true">🌿</span>
+        NutriGuide – Food & Nutrition Explorer
+      </p>
+
+      <p>
+        WDD 330 Web Frontend Development II
+      </p>
+
     </div>
+
   </footer>
+
 </body>
 </html>

@@ -1,26 +1,28 @@
 
-/* ==============================
-   RESPONSIVE STYLES
-================================= */
+/* ========================================
+   RESPONSIVE STYLES - NUTRIGUIDE
+======================================== */
 
 /* TABLETS */
-
 @media (max-width: 900px) {
   .food-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
-    padding: 4rem 0;
+    padding: 4rem 1.5rem;
+  }
+
+  .section-heading {
+    gap: 1rem;
   }
 }
 
 /* MOBILE */
-
 @media (max-width: 600px) {
   .header-content {
     flex-direction: column;
-    padding: 1rem 0;
+    padding: 1rem;
     gap: 1rem;
   }
 
@@ -31,11 +33,11 @@
   }
 
   .hero {
-    padding: 3rem 0;
+    padding: 3rem 1rem;
   }
 
   .hero h1 {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 8vw, 2.5rem);
   }
 
   .hero-description {
@@ -44,17 +46,17 @@
 
   .search-form {
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
-  }
-
-  .search-form input {
+    gap: 0.75rem;
+    padding: 0.75rem;
     width: 100%;
-    padding: 1rem;
   }
 
+  .search-form select,
+  .search-form input,
   .search-form button {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   .section-heading {
@@ -63,11 +65,96 @@
   }
 
   .food-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .food-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .product-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .footer-content {
     flex-direction: column;
     text-align: center;
+    gap: 1rem;
+  }
+}
+
+/* ========================================
+   FOOD COMPARISON RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .compare-section {
+    padding: 25px 4%;
+  }
+
+  .compare-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .comparison-table {
+    min-width: 500px;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .comparison-remove-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .comparison-remove-list button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .compare-section {
+    padding: 20px 3%;
+  }
+
+  .compare-section h2 {
+    font-size: 1.3rem;
+  }
+
+  .comparison-table {
+    min-width: 450px;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ========================================
+   SMALL SCREEN SAFETY
+======================================== */
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .main-nav {
+    gap: 0.6rem;
+  }
+
+  .food-card {
+    padding: 1rem;
   }
 }
