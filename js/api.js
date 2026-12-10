@@ -4,8 +4,14 @@ const OPEN_FOOD_FACTS_URL = "https://world.openfoodfacts.org/api/v2";
 
 const USDA_API_KEY = import.meta.env.VITE_USDA_API_KEY;
 
-// Search foods using USDA
+// Search foods using USDA FoodData Central
 export async function searchUSDAFoods(searchTerm) {
+  // Validate search term
+  if (!searchTerm || !searchTerm.trim()) {
+    throw new Error("Please enter a food name.");
+  }
+
+  // Validate API key
   if (!USDA_API_KEY) {
     throw new Error(
       "USDA API key is missing. Check your .env file."
@@ -20,7 +26,7 @@ export async function searchUSDAFoods(searchTerm) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      query: searchTerm,
+      query: searchTerm.trim(),
       pageSize: 12,
       dataType: ["Foundation", "SR Legacy"],
     }),
@@ -28,6 +34,7 @@ export async function searchUSDAFoods(searchTerm) {
 
   if (!response.ok) {
     const errorDetails = await response.text();
+
     throw new Error(
       `USDA API error (${response.status}): ${errorDetails}`
     );
@@ -42,6 +49,12 @@ export async function searchUSDAFoods(searchTerm) {
 
 // Get detailed nutritional information from USDA
 export async function getUSDAFoodDetails(foodId) {
+  // Validate food ID
+  if (!foodId) {
+    throw new Error("A valid USDA food ID is required.");
+  }
+
+  // Validate API key
   if (!USDA_API_KEY) {
     throw new Error("USDA API key is missing.");
   }
@@ -51,17 +64,24 @@ export async function getUSDAFoodDetails(foodId) {
   const response = await fetch(url);
 
   if (!response.ok) {
+    const errorDetails = await response.text();
+
     throw new Error(
-      `USDA details error: ${response.status}`
+      `USDA details error (${response.status}): ${errorDetails}`
     );
   }
 
   return response.json();
 }
 
-// Search packaged products using Open Food Facts
+// Search packaged products using Open Food Facts barcode
 export async function getOpenFoodFactsProduct(barcode) {
-  const url = `${OPEN_FOOD_FACTS_URL}/product/${encodeURIComponent(barcode)}.json`;
+  // Validate barcode
+  if (!barcode || !barcode.trim()) {
+    throw new Error("Please enter a valid barcode.");
+  }
+
+  const url = `${OPEN_FOOD_FACTS_URL}/product/${encodeURIComponent(barcode.trim())}.json`;
 
   const response = await fetch(url);
 
@@ -80,9 +100,9 @@ export async function getOpenFoodFactsProduct(barcode) {
   return data;
 }
 
-
 // Search packaged products by name using Open Food Facts
 export async function searchOpenFoodFactsProducts(searchTerm) {
+  // Validate search term
   if (!searchTerm || !searchTerm.trim()) {
     throw new Error("Please enter a product name.");
   }
